@@ -29,7 +29,7 @@ else
     echo '  git config user.email "you@example.com"'
     exit 1
   fi
-  git commit -m "CUBLE GAME"
+  git commit -m "TWOGETHER"
 fi
 
 if ! command -v gh >/dev/null 2>&1; then
@@ -39,7 +39,7 @@ The GitHub CLI (gh) is not installed, so this script cannot create the remote.
 Do one of these:
   1. Create a private repo at https://github.com/new, then:
        git branch -M main
-       git remote add origin https://github.com/YOUR_NAME/cuble-game.git
+       git remote add origin https://github.com/YOUR_NAME/twogether.git
        git push -u origin main
   2. Or install gh from https://cli.github.com/, run `gh auth login`,
      then run this script again.
@@ -53,7 +53,7 @@ fi
 gh auth status
 
 if ! git remote get-url origin >/dev/null 2>&1; then
-  gh repo create cuble-game --private --source=. --remote=origin
+  gh repo create twogether --private --source=. --remote=origin
 fi
 
 git branch -M main

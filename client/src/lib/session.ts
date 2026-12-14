@@ -1,10 +1,10 @@
 import type { Profile, Session } from "../types";
 
-const SESSION_KEY = "cuble:session";
-const PROFILE_KEY = "cuble:profile";
-const ADULT_KEY = "cuble:adult-ok";
-const CUSTOM_KEY = "cuble:custom-cards";
-const MUTE_KEY = "cuble:muted";
+const SESSION_KEY = "twogether:session";
+const PROFILE_KEY = "twogether:profile";
+const ADULT_KEY = "twogether:adult-ok";
+const CUSTOM_KEY = "twogether:custom-cards";
+const MUTE_KEY = "twogether:muted";
 
 export function getSession(): Session | null {
   try {

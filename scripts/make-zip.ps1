@@ -1,14 +1,14 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
-$stage = Join-Path $env:TEMP "cuble-stage"
-$target = Join-Path $stage "cuble-game"
-$zip = Join-Path $root "CUBLE-GAME.zip"
+$stage = Join-Path $env:TEMP "twogether-stage"
+$target = Join-Path $stage "twogether"
+$zip = Join-Path $root "TWOGETHER.zip"
 
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Path $target | Out-Null
 
 $excludeDirs = @("node_modules", ".git", "dist", "shots", ".vite", "coverage")
-$excludeFiles = @("CUBLE-GAME.zip", ".env", ".env.local")
+$excludeFiles = @("TWOGETHER.zip", ".env", ".env.local")
 
 Get-ChildItem $root -Force | Where-Object {
   ($excludeDirs -notcontains $_.Name) -and ($excludeFiles -notcontains $_.Name) -and

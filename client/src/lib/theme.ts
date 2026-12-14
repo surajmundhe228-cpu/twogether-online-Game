@@ -1,4 +1,4 @@
-const KEY = "cuble:theme";
+const KEY = "twogether:theme";
 
 export type ThemeMode = "dark" | "light";
 
@@ -7,7 +7,7 @@ export function applyTheme(mode: ThemeMode) {
   root.classList.toggle("light", mode === "light");
   root.classList.toggle("dark", mode === "dark");
   localStorage.setItem(KEY, mode);
-  window.dispatchEvent(new CustomEvent("cuble:theme", { detail: mode }));
+  window.dispatchEvent(new CustomEvent("twogether:theme", { detail: mode }));
 }
 
 export function currentTheme(): ThemeMode {

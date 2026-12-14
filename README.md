@@ -1,8 +1,8 @@
-# CUBLE GAME
+# TWOGETHER
 
-**Two hearts. One room. Endless fun.**
+**Different places. One playground.**
 
-A private, login-free, real-time multiplayer playground for two people. One player creates a room, the other joins with a six-character code, and every move, answer, score and chat message syncs live through Socket.IO.
+A private, login-free, real-time multiplayer arcade for two people. The site opens behind red velvet curtains, then reveals a pixel-art gaming room. One player creates a room, the other joins with a six-character code, and every move, answer, score and chat message syncs live through Socket.IO.
 
 This is a working multiplayer application, not a mockup. Game rules run on the server; clients only send intents.
 
@@ -20,16 +20,16 @@ This is a working multiplayer application, not a mockup. Game rules run on the s
 - Idle rooms expire, empty rooms are cleaned up, and a player can leave and delete the room immediately.
 - Three room themes (Midnight, Rosewood, Aurora) and a light/dark site theme.
 
-### Games (27)
+### Games (28)
 | Category | Games |
 | --- | --- |
-| Classic | Tic-Tac-Toe, Connect Four, Rock Paper Scissors, Chess, Battleship |
+| Classic arcade | Tic-Tac-Toe, Connect Four, Rock Paper Scissors, Chess, Checkers, Battleship |
 | Couple | How Well Do You Know Me?, Who Is More Likely To?, Guess My Answer, Couple Trivia, Finish My Sentence, Memory Challenge |
 | Fun challenges | Truth or Dare, Never Have I Ever, Would You Rather?, Two Truths and a Lie, Draw and Guess, Emoji Story Challenge |
 | Romantic | Love Language Quiz, First Impression Challenge, Memory Lane, Compliment Battle, Virtual Date Night |
 | Spicy 18+ | Spicy Truth or Dare, Intimacy Questions, Flirty Would You Rather, Fantasy Conversation Cards, Dare Roulette |
 
-**Dedicated server-side rule engines:** Tic-Tac-Toe, Connect Four, Rock Paper Scissors, Chess (chess.js), Battleship, Memory Challenge, Draw and Guess (shared canvas + guessing), Two Truths and a Lie.
+**Dedicated server-side rule engines:** Tic-Tac-Toe, Connect Four, Rock Paper Scissors, Chess (chess.js), Checkers (jumps, kings, promotion), Battleship, Memory Challenge, Draw and Guess (shared canvas + guessing), Two Truths and a Lie.
 
 **Shared card engine:** the remaining 19 games use a generic, server-scored card engine with per-game decks and five modes (choice, vote, text, turn, guess). Each of those games has its own questions, scoring rules and UI behaviour, and all of them run live between two players. They are not static cards.
 

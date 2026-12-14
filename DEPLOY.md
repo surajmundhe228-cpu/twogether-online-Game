@@ -1,4 +1,4 @@
-# Publish CUBLE GAME on Render
+# Publish TWOGETHER on Render
 
 The app runs as **one Node service**. Express serves the built React app and Socket.IO handles the real-time rooms. `render.yaml` is ready, so Render can create everything from the repository.
 
@@ -11,7 +11,7 @@ You need two free accounts: GitHub (to hold the code) and Render (to run it). I 
 ### Option A: GitHub website (no git commands)
 
 1. Open <https://github.com/new>.
-2. Repository name: `cuble-game`. Choose **Private**. Do not add a README.
+2. Repository name: `twogether`. Choose **Private**. Do not add a README.
 3. On the new empty repository page, choose **uploading an existing file**.
 4. Drag the whole project folder into the page, **except** `node_modules`, `client/dist` and `server/dist` (they are ignored by git anyway, but the upload page does not read `.gitignore`).
 5. Commit the files.
@@ -24,9 +24,9 @@ The upload must keep the folder structure: `client/`, `server/`, `package.json`,
 cd "C:\Users\Suraj\.config\freebuff-desktop\local-projects\06817863-33c7-4390-93d5-0ea5ce336762"
 git init
 git add .
-git -c user.name="Your Name" -c user.email="you@example.com" commit -m "CUBLE GAME"
+git -c user.name="Your Name" -c user.email="you@example.com" commit -m "TWOGETHER"
 git branch -M main
-git remote add origin https://github.com/YOUR_NAME/cuble-game.git
+git remote add origin https://github.com/YOUR_NAME/twogether.git
 git push -u origin main
 ```
 
@@ -40,8 +40,8 @@ Create the empty private repository on GitHub first. If you install the GitHub C
 
 1. Sign in at <https://render.com> with GitHub.
 2. Open **New → Blueprint**.
-3. Connect the `cuble-game` repository.
-4. Render reads `render.yaml` and shows one free web service named `cuble-game`.
+3. Connect the `twogether` repository.
+4. Render reads `render.yaml` and shows one free web service named `twogether`.
 5. Click **Apply** / **Create**.
 
 ### Manual web service
@@ -68,7 +68,7 @@ The build compiles the server TypeScript and the Vite client. The server then se
 
 ## Step 3 — Open the URL
 
-Render gives you a URL like `https://cuble-game-xxxx.onrender.com`. That is the game, frontend and backend together.
+Render gives you a URL like `https://twogether-xxxx.onrender.com`. That is the game, frontend and backend together.
 
 - Health check: `/api/health`
 - Share the normal URL. Room codes are created inside the app.

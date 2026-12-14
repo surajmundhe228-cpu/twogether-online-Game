@@ -10,8 +10,8 @@ export function ThemeToggle() {
       const detail = (event as CustomEvent<ThemeMode>).detail;
       setMode(detail);
     };
-    window.addEventListener("cuble:theme", onChange);
-    return () => window.removeEventListener("cuble:theme", onChange);
+    window.addEventListener("twogether:theme", onChange);
+    return () => window.removeEventListener("twogether:theme", onChange);
   }, []);
 
   return (

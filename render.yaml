@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cuble-game
+    name: twogether
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build

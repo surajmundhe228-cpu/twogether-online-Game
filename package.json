@@ -1,8 +1,8 @@
 {
-  "name": "cuble-game",
+  "name": "twogether",
   "private": true,
   "version": "1.0.0",
-  "description": "CUBLE GAME - a private real-time game room for two.",
+  "description": "TWOGETHER - a private retro arcade for two.",
   "workspaces": [
     "client",
     "server"
