@@ -3,6 +3,7 @@ import { TicTacToe } from "./TicTacToe";
 import { ConnectFour } from "./ConnectFour";
 import { RockPaperScissors } from "./RockPaperScissors";
 import { Chess } from "./Chess";
+import { Checkers } from "./Checkers";
 import { Battleship } from "./Battleship";
 import { PromptGame } from "./PromptGame";
 import { TwoTruths } from "./TwoTruths";
@@ -21,6 +22,8 @@ export function GameRenderer({ gameId, state }: { gameId: string; state: any }) 
       return <RockPaperScissors state={state} />;
     case "chess":
       return <Chess state={state} />;
+    case "checkers":
+      return <Checkers state={state} />;
     case "battleship":
       return <Battleship state={state} />;
     case "memory":

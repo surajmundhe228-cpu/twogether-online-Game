@@ -4,8 +4,6 @@ import { Avatar, AVATARS, AVATAR_COLORS } from "./Avatar";
 import type { Profile } from "../types";
 import { getProfile } from "../lib/session";
 
-const EMOJIS = ["💜", "💖", "✨", "🌸", "🎮", "🔥", "🌙", "🍀", "🫶", "🎉"];
-
 interface ProfileFormProps {
   submitLabel: string;
   loading?: boolean;
@@ -18,7 +16,7 @@ export function ProfileForm({ submitLabel, loading, onSubmit, children }: Profil
   const [nickname, setNickname] = useState(saved?.nickname ?? "");
   const [avatar, setAvatar] = useState(saved?.avatar ?? "cat");
   const [color, setColor] = useState(saved?.color ?? "violet");
-  const [emoji, setEmoji] = useState(saved?.emoji ?? "💜");
+  const emoji = saved?.emoji ?? "💜";
   const [error, setError] = useState("");
 
   const submit = (event: React.FormEvent) => {
@@ -35,7 +33,6 @@ export function ProfileForm({ submitLabel, loading, onSubmit, children }: Profil
   const randomize = () => {
     setAvatar(AVATARS[Math.floor(Math.random() * AVATARS.length)]);
     setColor(AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)]);
-    setEmoji(EMOJIS[Math.floor(Math.random() * EMOJIS.length)]);
   };
 
   return (
@@ -82,7 +79,7 @@ export function ProfileForm({ submitLabel, loading, onSubmit, children }: Profil
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div>
         <div>
           <span className="mb-2 block text-sm font-semibold">Avatar colour</span>
           <div className="flex flex-wrap gap-2">
@@ -109,25 +106,6 @@ export function ProfileForm({ submitLabel, loading, onSubmit, children }: Profil
                       : "linear-gradient(135deg,#fb923c,#f43f5e)",
                   }}
                 />
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <span className="mb-2 block text-sm font-semibold">Profile emoji</span>
-          <div className="flex flex-wrap gap-1.5">
-            {EMOJIS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setEmoji(value)}
-                aria-label={`Emoji ${value}`}
-                aria-pressed={emoji === value}
-                className={`h-8 w-8 rounded-lg border text-base transition ${
-                  emoji === value ? "border-fuchsia-400 bg-fuchsia-500/20" : "border-[color:var(--border)]"
-                }`}
-              >
-                {value}
               </button>
             ))}
           </div>

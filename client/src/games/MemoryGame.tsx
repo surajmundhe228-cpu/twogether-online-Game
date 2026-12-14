@@ -66,7 +66,7 @@ export function MemoryGame({ state }: { state: any }) {
             <p className="mb-4 text-xs text-muted">The emojis hide in {seconds} second{seconds === 1 ? "" : "s"}.</p>
             <div className="mx-auto flex max-w-lg flex-wrap items-center justify-center gap-2">
               {(state.sequence ?? []).map((emoji: string, index: number) => (
-                <span key={index} className="grid h-14 w-14 place-items-center rounded-2xl bg-white/5 text-3xl ring-1 ring-white/10">
+                <span key={index} className="grid h-14 w-14 place-items-center rounded-2xl bg-[color:var(--panel-soft)] text-3xl ring-1 ring-[color:var(--border)]">
                   {emoji}
                 </span>
               ))}

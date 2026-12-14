@@ -1,86 +1,76 @@
 import { motion } from "framer-motion";
-
-const FLOATERS = [
-  { emoji: "⭕", x: "2%", y: "12%", delay: 0 },
-  { emoji: "🎲", x: "86%", y: "8%", delay: 0.6 },
-  { emoji: "💌", x: "8%", y: "76%", delay: 1.2 },
-  { emoji: "🌶️", x: "82%", y: "72%", delay: 1.8 },
-];
+import { Radio, Sparkles } from "lucide-react";
+import { Avatar } from "./Avatar";
+import { HERO_ART } from "../lib/catalog";
 
 export function HeroArt() {
   return (
-    <div className="relative mx-auto h-[320px] w-full max-w-md sm:h-[380px]" aria-hidden>
-      <div className="absolute inset-0 rounded-[40px] bg-gradient-to-br from-violet-600/30 via-fuchsia-500/20 to-indigo-600/20 blur-2xl" />
+    <div className="relative mx-auto w-full max-w-xl" aria-hidden>
+      <div className="absolute -inset-6 rounded-[10px] bg-[radial-gradient(circle_at_30%_20%,rgba(181,30,53,0.45),transparent_60%),radial-gradient(circle_at_80%_80%,rgba(215,164,90,0.28),transparent_60%)] blur-2xl" />
 
       <motion.div
-        className="absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-60 sm:w-60"
-        style={{
-          background: "conic-gradient(from 90deg, #8b5cf6, #ec4899, #f0abfc, #8b5cf6)",
-          boxShadow: "0 0 90px rgba(236,72,153,0.45)",
-        }}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+        className="pixel-frame relative overflow-hidden rounded-[6px] bg-[#23070c]"
       >
-        <div className="absolute inset-[3px] rounded-full bg-[#0d0720]/90 backdrop-blur" />
+        <img
+          src={HERO_ART}
+          alt="Two pixel characters in a red arcade room"
+          width={1600}
+          height={900}
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160609] via-transparent to-transparent" />
+
+        <div className="absolute left-2.5 top-2.5 flex items-center gap-2 rounded-[3px] border border-[#d7a45a]/40 bg-[#160609]/85 px-2.5 py-1.5 font-pixel text-[7px] uppercase leading-none text-[#f6e8d7]">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7ce7a0] opacity-70" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#7ce7a0]" />
+          </span>
+          ROOM LIVE · 2/2
+        </div>
+
+        <div className="absolute inset-x-2.5 bottom-2.5 rounded-[4px] border border-[#d7a45a]/30 bg-[#160609]/85 p-2.5 backdrop-blur">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Avatar avatar="fox" color="amber" size="sm" />
+              <div>
+                <p className="text-xs font-bold leading-tight text-[#f6e8d7]">Luna</p>
+                <p className="text-[10px] text-[#9be3b5]">online</p>
+              </div>
+            </div>
+            <span className="flex items-center gap-1 rounded-[3px] bg-[#650d19] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#f6e8d7]/90">
+              <Radio className="h-3 w-3 text-[#d7a45a]" /> live
+            </span>
+            <div className="flex items-center gap-2">
+              <div className="text-right">
+                <p className="text-xs font-bold leading-tight text-[#f6e8d7]">Milo</p>
+                <p className="text-[10px] text-[#9be3b5]">online</p>
+              </div>
+              <Avatar avatar="panda" color="rose" size="sm" />
+            </div>
+          </div>
+        </div>
       </motion.div>
 
-      <div className="absolute left-1/2 top-1/2 grid h-40 w-40 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/5 text-center backdrop-blur sm:h-48 sm:w-48">
-        <div>
-          <div className="mx-auto mb-2 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-pink-500 text-2xl shadow-glow">
-            🎮
-          </div>
-          <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-white/70">Cuble</p>
-          <p className="mt-1 text-[11px] text-white/50">room of two</p>
-        </div>
-      </div>
-
       <motion.div
-        className="absolute left-0 top-16 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#160c2b]/90 p-2.5 pr-4 shadow-soft backdrop-blur"
-        animate={{ y: [0, -10, 0] }}
+        className="absolute -left-2 top-14 hidden items-center gap-2 rounded-[4px] border border-[#d7a45a]/40 bg-[#1b0509]/95 px-3 py-2 font-pixel text-[7px] uppercase text-[#f6e8d7] shadow-[0_4px_0_rgba(0,0,0,0.5)] sm:flex"
+        animate={{ y: [0, -8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-400 to-purple-700 text-xl">🦊</span>
-        <div>
-          <p className="text-xs font-bold text-white">Luna</p>
-          <p className="flex items-center gap-1 text-[10px] text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> online
-          </p>
-        </div>
+        <Sparkles className="h-3.5 w-3.5 text-[#d7a45a]" /> 6-letter code
       </motion.div>
 
       <motion.div
-        className="absolute bottom-12 right-0 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#160c2b]/90 p-2.5 pr-4 shadow-soft backdrop-blur"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+        className="absolute -right-2 bottom-20 hidden rounded-[4px] border border-[#d7a45a]/40 bg-[#1b0509]/95 px-3 py-2 shadow-[0_4px_0_rgba(0,0,0,0.5)] sm:block"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
       >
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-rose-400 to-pink-600 text-xl">🐼</span>
-        <div>
-          <p className="text-xs font-bold text-white">Milo</p>
-          <p className="flex items-center gap-1 text-[10px] text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> online
-          </p>
-        </div>
+        <p className="font-pixel text-[7px] uppercase text-[#d7a45a]">SCORE</p>
+        <p className="font-pixel text-[10px] text-[#f6e8d7]">3 : 2</p>
       </motion.div>
-
-      <motion.div
-        className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-fuchsia-300/30 bg-fuchsia-500/15 px-4 py-1.5 text-[11px] font-semibold text-fuchsia-100 backdrop-blur"
-        animate={{ scale: [1, 1.04, 1] }}
-        transition={{ duration: 3.4, repeat: Infinity }}
-      >
-        💜 2 hearts connected
-      </motion.div>
-
-      {FLOATERS.map((item) => (
-        <motion.span
-          key={item.emoji}
-          className="absolute text-2xl opacity-80"
-          style={{ left: item.x, top: item.y }}
-          animate={{ y: [0, -14, 0], rotate: [0, 8, -4, 0] }}
-          transition={{ duration: 6 + item.delay, repeat: Infinity, ease: "easeInOut", delay: item.delay }}
-        >
-          {item.emoji}
-        </motion.span>
-      ))}
     </div>
   );
 }

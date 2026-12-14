@@ -43,10 +43,10 @@ export function Chess({ state }: { state: any }) {
   const partner = room.players[room.you === "A" ? "B" : "A"];
   const name = (slot: "A" | "B") => room.players[slot]?.nickname ?? (slot === room.you ? "You" : "Partner");
 
-  const onCell = (cell: Square) => {
+  const onCell = (cell: Square, square: string) => {
     if (!myTurn) return;
-    if (selected && targets.some((m) => m.to === cell?.square)) {
-      sendAction({ type: "move", payload: { from: selected, to: cell!.square, promotion: "q" } });
+    if (selected && targets.some((m) => m.to === square)) {
+      sendAction({ type: "move", payload: { from: selected, to: square, promotion: "q" } });
       setSelected(null);
       return;
     }
@@ -56,7 +56,7 @@ export function Chess({ state }: { state: any }) {
     }
     const isWhite = cell.piece === cell.piece.toUpperCase();
     const myColor = state.yourColor === "w";
-    setSelected(isWhite === myColor ? cell.square : null);
+    setSelected(isWhite === myColor ? square : null);
   };
 
   return (
@@ -88,22 +88,23 @@ export function Chess({ state }: { state: any }) {
           {board.map((row, rowIndex) =>
             row.map((cell, colIndex) => {
               const light = (rowIndex + colIndex) % 2 === 0;
-              const isTarget = targets.some((m) => m.to === cell?.square);
-              const isSelected = selected === cell?.square;
-              const isLast = state.lastMove && (state.lastMove.from === cell?.square || state.lastMove.to === cell?.square);
+              const square = `${String.fromCharCode(97 + colIndex)}${8 - rowIndex}`;
+              const isTarget = targets.some((m) => m.to === square);
+              const isSelected = selected === square;
+              const isLast = state.lastMove && (state.lastMove.from === square || state.lastMove.to === square);
               return (
                 <button
                   key={`${rowIndex}-${colIndex}`}
-                  onClick={() => onCell(cell)}
+                  onClick={() => onCell(cell, square)}
                   className={`relative aspect-square ${light ? "bg-[#ddc9f5]" : "bg-[#6d3fb0]"} ${
                     isSelected ? "ring-2 ring-inset ring-amber-300" : ""
                   } ${isLast ? "after:absolute after:inset-0 after:bg-amber-300/20" : ""}`}
-                  aria-label={cell ? `${cell.piece} on ${cell.square}` : `Empty ${rowIndex}-${colIndex}`}
+                  aria-label={cell ? `${cell.piece} on ${square}` : `Empty ${square}`}
                 >
                   {cell && (
                     <span
                       className={`relative z-10 text-[clamp(18px,5.4vw,34px)] leading-none ${
-                        cell.piece === cell.piece.toUpperCase() ? "text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]" : "text-[#1a0c2e]"
+                        cell.piece === cell.piece.toUpperCase() ? "chess-piece-light" : "text-[#1a0c2e]"
                       }`}
                     >
                       {GLYPHS[cell.piece]}

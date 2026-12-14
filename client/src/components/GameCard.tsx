@@ -13,45 +13,48 @@ export function GameCard({ game, onPlay, compact }: GameCardProps) {
   return (
     <motion.article
       whileHover={{ y: -4 }}
-      transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className="card group flex h-full flex-col overflow-hidden"
+      transition={{ type: "spring", stiffness: 300, damping: 24 }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-[6px] border-2 border-[#d7a45a]/35 bg-[#23070c]/85 shadow-[0_5px_0_rgba(0,0,0,0.5)] transition hover:border-[#d7a45a]/80 hover:shadow-[0_6px_0_rgba(0,0,0,0.55),0_0_34px_-10px_rgba(215,164,90,0.55)]"
     >
-      <div className={`relative flex ${compact ? "h-24" : "h-36"} items-center justify-center overflow-hidden bg-gradient-to-br ${game.gradient}`}>
-        <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_20%_20%,rgba(255,255,255,.35),transparent_45%),radial-gradient(circle_at_80%_70%,rgba(255,255,255,.2),transparent_40%)]" />
-        <div className="absolute left-4 top-4">
-          <span className="rounded-full bg-black/25 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">
-            {categoryLabel(game.category)}
-          </span>
-        </div>
+      <div className={`art-frame ${compact ? "aspect-[2/1]" : "aspect-[16/10]"} w-full`}>
+        <img
+          src={game.art}
+          alt={`${game.name} pixel artwork`}
+          loading="lazy"
+          decoding="async"
+          width={900}
+          height={562}
+          className="h-full w-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160609] via-[#160609]/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 border-b-2 border-[#d7a45a]/20" />
+
+        <span className="absolute left-2.5 top-2.5 rounded-[3px] border border-[#d7a45a]/50 bg-[#160609]/85 px-2 py-1 font-pixel text-[7px] uppercase leading-none text-[#e8bf83]">
+          {categoryLabel(game.category)}
+        </span>
         {game.spicy && (
-          <div className="absolute right-4 top-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-rose-600/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-              <Lock className="h-3 w-3" /> 18+
-            </span>
-          </div>
+          <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[3px] bg-[#b51e35] px-2 py-1 font-pixel text-[7px] uppercase leading-none text-[#fdf1de]">
+            <Lock className="h-2.5 w-2.5" /> 18+
+          </span>
         )}
-        <motion.span
-          aria-hidden
-          className={`${compact ? "text-4xl" : "text-6xl"} drop-shadow-lg`}
-          animate={{ y: [0, -6, 0], rotate: [0, 3, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        >
-          {game.emoji}
-        </motion.span>
+        <p className="absolute bottom-2.5 left-2.5 right-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f6e8d7]/80">
+          {game.tagline}
+        </p>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-lg font-bold">{game.name}</h3>
-        <p className="mt-0.5 text-xs font-semibold text-fuchsia-300">{game.tagline}</p>
-        {!compact && <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{game.description}</p>}
-        <div className="mt-4 flex items-center gap-3 text-xs text-muted">
+      <div className="flex flex-1 flex-col p-4 pt-3.5">
+        <h3 className="font-display text-lg font-bold leading-tight">{game.name}</h3>
+        <p className={`mt-1.5 flex-1 text-[13px] leading-relaxed text-muted ${compact ? "line-clamp-2" : ""}`}>
+          {game.description}
+        </p>
+        <div className="mt-3 flex items-center gap-3 text-[11px] text-muted">
           <span className="inline-flex items-center gap-1"><Users className="h-3.5 w-3.5" /> 2 players</span>
           <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {game.minutes}</span>
         </div>
         <button
           type="button"
           onClick={() => onPlay(game)}
-          className="btn btn-primary mt-4 w-full"
+          className="btn btn-primary mt-3.5 w-full"
           aria-label={`Play ${game.name}`}
         >
           <Play className="h-4 w-4 fill-current" /> Play Now

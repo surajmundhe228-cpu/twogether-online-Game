@@ -3,6 +3,8 @@ import { Route, Routes } from "react-router-dom";
 import { RoomProvider } from "./context/RoomContext";
 import { SiteLayout } from "./components/SiteLayout";
 import { Toaster } from "./components/Toaster";
+import { ArcadeRoom } from "./components/ArcadeRoom";
+import { Curtain } from "./components/Curtain";
 import { initTheme } from "./lib/theme";
 import Home from "./pages/Home";
 import Games from "./pages/Games";
@@ -23,6 +25,7 @@ export default function App() {
 
   return (
     <RoomProvider>
+      <ArcadeRoom />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
@@ -38,6 +41,7 @@ export default function App() {
         </Route>
         <Route path="/room/:code" element={<RoomPage />} />
       </Routes>
+      <Curtain />
       <Toaster />
     </RoomProvider>
   );

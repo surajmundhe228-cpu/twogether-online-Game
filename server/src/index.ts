@@ -48,6 +48,6 @@ registerSocketHandlers(io);
 setInterval(() => roomStore.sweep(), 60_000).unref();
 
 server.listen(config.port, () => {
-  console.log(`[cuble] server listening on http://localhost:${config.port}`);
-  console.log(`[cuble] allowed origins: ${config.origins.join(", ")}`);
+  console.log(`[twogether] server listening on http://localhost:${config.port}`);
+  console.log(`[twogether] allowed origins: ${config.origins.join(", ")}`);
 });

@@ -30,8 +30,8 @@ export function roomInviteLink(code: string) {
 export async function shareRoom(code: string, roomTheme?: string): Promise<"shared" | "copied" | "failed"> {
   const link = roomInviteLink(code);
   const data = {
-    title: "CUBLE GAME",
-    text: `Join me in room ${code} for a date night on CUBLE GAME. Two hearts. One room. Endless fun.${roomTheme ? "" : ""}`,
+    title: "TWOGETHER",
+    text: `Join me in room ${code} for a date night on TWOGETHER. Different places. One playground.${roomTheme ? "" : ""}`,
     url: link,
   };
   if (navigator.share) {

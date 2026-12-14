@@ -31,11 +31,11 @@ const SECTIONS = [
   },
   {
     title: "Children",
-    body: "CUBLE GAME is not directed at children. The 18+ section is restricted to adults. If you are under 18, do not enter the adult section or use it with another person.",
+    body: "TWOGETHER is not directed at children. The 18+ section is restricted to adults. If you are under 18, do not enter the adult section or use it with another person.",
   },
   {
     title: "Contact",
-    body: "For privacy questions, write to hello@cublegame.app. This policy describes the open-source version of the app. If you deploy your own copy, update this page to match your setup.",
+    body: "For privacy questions, contact @5urajm on Instagram: https://www.instagram.com/5urajm/. This policy describes the open-source version of the app. If you deploy your own copy, update this page to match your setup.",
   },
 ];
 

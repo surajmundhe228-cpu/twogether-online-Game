@@ -4,10 +4,73 @@ import { GameResult } from "./GameResult";
 import type { Slot } from "../types";
 
 const OPTIONS = [
-  { id: "rock", label: "Rock", emoji: "✊" },
-  { id: "paper", label: "Paper", emoji: "✋" },
-  { id: "scissors", label: "Scissors", emoji: "✌️" },
+  { id: "rock", label: "Rock" },
+  { id: "paper", label: "Paper" },
+  { id: "scissors", label: "Scissors" },
 ];
+
+function HandGlyph({ kind, className = "" }: { kind?: string | null; className?: string }) {
+  if (kind === "rock") {
+    return (
+      <svg viewBox="0 0 64 64" className={className} aria-hidden>
+        <path
+          d="M20 52c-6-3-9-9-9-15 0-4 1-8 3-11l6-8c2-3 6-3 8-1l2 3 1-6c0-3 4-4 6-2l2 4 2-4c1-2 5-2 6 1l1 5 3-3c2-2 5 0 5 3l-1 16c0 9-8 17-18 18-4 1-10 1-17 0z"
+          fill="url(#rockGrad)"
+          stroke="rgba(255,255,255,0.25)"
+          strokeWidth="1.5"
+        />
+        <path d="M24 30v10M34 27v13M43 29v11" stroke="rgba(0,0,0,0.25)" strokeWidth="2" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="rockGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#c3b0ff" />
+            <stop offset="1" stopColor="#7c4dff" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+  if (kind === "paper") {
+    return (
+      <svg viewBox="0 0 64 64" className={className} aria-hidden>
+        <path
+          d="M22 54c-4-5-6-11-6-17V22c0-3 4-4 6-2v9-13c0-3 4-4 6-2v14-16c0-3 4-4 6-2v18-14c0-3 4-4 6-2v16l3-6c2-3 6-1 6 2l-2 16c-1 9-8 16-17 17-3 0-6-1-8-3z"
+          fill="url(#paperGrad)"
+          stroke="rgba(255,255,255,0.25)"
+          strokeWidth="1.5"
+        />
+        <path d="M28 24v14M36 22v16M44 24v14" stroke="rgba(0,0,0,0.2)" strokeWidth="2" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffd0ec" />
+            <stop offset="1" stopColor="#ff6fb6" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+  if (kind === "scissors") {
+    return (
+      <svg viewBox="0 0 64 64" className={className} aria-hidden>
+        <path d="M26 22l-6 16c-2 5 1 9 5 9s7-4 6-9l-5-16z" fill="url(#scGrad)" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+        <path d="M38 22l6 16c2 5-1 9-5 9s-7-4-6-9l5-16z" fill="url(#scGrad)" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+        <circle cx="26" cy="50" r="5" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
+        <circle cx="38" cy="50" r="5" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
+        <defs>
+          <linearGradient id="scGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#b8fff2" />
+            <stop offset="1" stopColor="#4fd6bd" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <circle cx="32" cy="32" r="20" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" strokeDasharray="3 4" />
+      <path d="M32 24v16M24 32h16" stroke="rgba(255,255,255,0.4)" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export function RockPaperScissors({ state }: { state: any }) {
   const { room, sendAction } = useRoom();
@@ -17,7 +80,7 @@ export function RockPaperScissors({ state }: { state: any }) {
   const picks = state.picks as Record<Slot, string> | null;
   const partner = room.players[room.you === "A" ? "B" : "A"];
   const name = (slot: Slot) => room.players[slot]?.nickname ?? (slot === room.you ? "You" : "Partner");
-  const emojiFor = (value?: string | null) => OPTIONS.find((o) => o.id === value)?.emoji ?? "❔";
+
 
   return (
     <div>
@@ -46,8 +109,11 @@ export function RockPaperScissors({ state }: { state: any }) {
             <span className="text-sm font-semibold">
               {name(slot)} {slot === room.you && <span className="text-[11px] font-normal text-muted">(you)</span>}
             </span>
-            <span className="text-3xl">
-              {state.revealed ? emojiFor(picks?.[slot]) : slot === room.you && myPick ? "🙈" : "❔"}
+            <span className="grid h-12 w-12 place-items-center rounded-xl border border-[color:var(--border)] bg-black/20">
+              <HandGlyph
+                kind={state.revealed ? picks?.[slot] : slot === room.you && myPick ? "hidden" : null}
+                className="h-8 w-8"
+              />
             </span>
           </div>
         ))}
@@ -64,7 +130,7 @@ export function RockPaperScissors({ state }: { state: any }) {
               myPick === option.id ? "!border-fuchsia-400 ring-2 ring-fuchsia-400/40" : "hover:!border-fuchsia-400/50"
             } disabled:opacity-60`}
           >
-            <span className="text-4xl sm:text-5xl">{option.emoji}</span>
+            <HandGlyph kind={option.id} className="h-12 w-12 sm:h-14 sm:w-14" />
             <span className="text-xs font-semibold sm:text-sm">{option.label}</span>
           </motion.button>
         ))}

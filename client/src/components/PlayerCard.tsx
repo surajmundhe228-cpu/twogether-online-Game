@@ -1,4 +1,4 @@
-import { Crown, Wifi, WifiOff } from "lucide-react";
+import { Crown, UserPlus, Wifi, WifiOff } from "lucide-react";
 import { Avatar } from "./Avatar";
 import type { PlayerView } from "../types";
 
@@ -20,13 +20,13 @@ export function PlayerCard({ player, label, score, highlight, waiting }: PlayerC
       {player ? (
         <Avatar avatar={player.avatar} color={player.color} emoji={player.emoji} size="md" online={player.connected} />
       ) : (
-        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-dashed border-[color:var(--border-strong)] text-xl text-muted">
-          ?
+        <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-dashed border-[color:var(--border-strong)] text-muted">
+          <UserPlus className="h-5 w-5" />
         </div>
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <p className="truncate font-semibold">{player?.nickname ?? "Waiting…"}</p>
+          <p className="truncate text-sm font-semibold sm:text-base">{player?.nickname ?? "Waiting…"}</p>
           {player?.isHost && <Crown className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-label="Room host" />}
         </div>
         <p className="text-[11px] text-muted">

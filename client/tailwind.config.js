@@ -4,37 +4,38 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["Outfit", "ui-sans-serif", "system-ui", "sans-serif"],
-        body: ["'Plus Jakarta Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Space Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
-        grape: {
-          50: "#f5f0ff",
-          100: "#ede4ff",
-          200: "#dccbff",
-          300: "#c3a4ff",
-          400: "#a878ff",
-          500: "#8b5cf6",
-          600: "#7435e8",
-          700: "#6225c9",
-          800: "#5120a3",
-          900: "#431d82",
+        ink: {
+          900: "#05060f",
+          800: "#0a0d1c",
+          700: "#11152a",
+          600: "#191e38",
+        },
+        lav: {
+          200: "#e6dcff",
+          300: "#c3b0ff",
+          400: "#b49cff",
+          500: "#9d7bff",
+          600: "#7c4dff",
         },
         blush: {
           300: "#ffb3dd",
-          400: "#ff86c8",
-          500: "#f95fae",
-          600: "#e93c94",
+          400: "#ff8fcd",
+          500: "#ff6fb6",
+          600: "#e94c9c",
         },
-        night: {
-          800: "#1a1133",
-          900: "#120a26",
-          950: "#0a0616",
+        ember: {
+          400: "#ffb38a",
+          500: "#ff975f",
         },
       },
       boxShadow: {
-        glow: "0 0 40px -10px rgba(168, 85, 247, 0.55)",
-        soft: "0 20px 60px -30px rgba(10, 6, 22, 0.9)",
+        glow: "0 0 44px -12px rgba(157, 123, 255, 0.6)",
+        soft: "0 30px 70px -45px rgba(0, 0, 0, 0.9)",
+        lift: "0 24px 60px -30px rgba(0, 0, 0, 0.75)",
       },
       keyframes: {
         float: {

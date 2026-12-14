@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Copy, Dices, ExternalLink, Heart, Lock, Share2, Sparkles, Wand2, X } from "lucide-react";
+import { Copy, Dices, ExternalLink, Heart, Lock, Share2, Sparkles, Users, Wand2, X } from "lucide-react";
 import { useRoom } from "../context/RoomContext";
 import { GAMES, gamesByCategory, CATEGORIES, type CategoryId, type GameMeta } from "../lib/catalog";
 import { GameCard } from "./GameCard";
+import { Avatar } from "./Avatar";
 import { Modal } from "./Modal";
 import { AgeGate } from "./AgeGate";
 import { copyText, shareRoom } from "../lib/clipboard";
@@ -111,12 +112,14 @@ export function RoomLobby() {
         <div className="card relative overflow-hidden p-6 text-center sm:p-10">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-violet-500 via-fuchsia-400 to-pink-400" />
           <div className="mx-auto mb-4 flex w-fit items-center gap-3">
-            <span className="grid h-16 w-16 animate-float place-items-center rounded-full bg-gradient-to-br from-violet-400 to-purple-700 text-3xl ring-2 ring-white/20">
-              {me?.emoji ?? "💜"}
+            <span className="animate-float">
+              <Avatar avatar={me?.avatar ?? "cat"} color={me?.color} size="lg" />
             </span>
-            <span className="text-2xl text-fuchsia-300">💞</span>
-            <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-dashed border-white/25 bg-white/5 text-2xl text-white/40">
-              ?
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-fuchsia-300/30 bg-fuchsia-500/15 text-fuchsia-300">
+              <Heart className="h-4 w-4 fill-current" />
+            </span>
+            <span className="grid h-20 w-20 place-items-center rounded-full border-2 border-dashed border-[color:var(--border-strong)] bg-[color:var(--panel-soft)] text-muted">
+              <Users className="h-7 w-7" />
             </span>
           </div>
           <span className="chip mx-auto mb-3">
@@ -149,7 +152,7 @@ export function RoomLobby() {
 
           <div className="mt-6 grid gap-2 text-left sm:grid-cols-3">
             {["Pick a nickname", "Share the code", "Start playing"].map((step, index) => (
-              <div key={step} className={`rounded-xl px-3 py-2 text-[11px] ${index === 1 ? "bg-fuchsia-500/15 text-fuchsia-100" : "bg-white/5 text-muted"}`}>
+              <div key={step} className={`rounded-xl px-3 py-2 text-[11px] ${index === 1 ? "bg-fuchsia-500/15 text-fuchsia-100" : "bg-[color:var(--panel-soft)] text-muted"}`}>
                 <span className="mr-1 font-bold">{index + 1}.</span> {step}
               </div>
             ))}
@@ -163,7 +166,7 @@ export function RoomLobby() {
           <div className="flex flex-wrap gap-1.5">
             {GAMES.slice(0, 10).map((game) => (
               <span key={game.id} className="chip !text-[11px]">
-                {game.emoji} {game.name}
+                {game.name}
               </span>
             ))}
             <Link to="/games" className="chip !text-[11px]">
@@ -207,7 +210,7 @@ export function RoomLobby() {
             }}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
               category === item.id
-                ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white"
+                ? "bg-[#b51e35] text-[#fdf1de] ring-1 ring-[#d7a45a]/60"
                 : "border border-[color:var(--border)] text-muted hover:text-[color:var(--text)]"
             }`}
           >
@@ -303,7 +306,9 @@ export function RoomLobby() {
 
       <Modal open={dailyOpen} onClose={() => setDailyOpen(false)} title="Daily couple question">
         <div className="text-center">
-          <p className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-fuchsia-500/20 text-2xl">💌</p>
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-500/40 to-pink-500/40 text-fuchsia-200 ring-1 ring-white/10">
+            <Heart className="h-6 w-6" />
+          </span>
           <p className="mt-4 font-display text-xl font-bold leading-snug">“{daily}”</p>
           <p className="mt-3 text-sm text-muted">Take your time. There is no score and no timer tonight.</p>
           <button className="btn btn-secondary mt-5" onClick={() => setDailyOpen(false)}>Close</button>
@@ -322,8 +327,8 @@ export function RoomLobby() {
               animate={{ rotate: rotation }}
               transition={{ duration: 3.1, ease: [0.15, 0.9, 0.12, 1] }}
             />
-            <div className="absolute inset-[30%] grid place-items-center rounded-full bg-[color:var(--panel-solid)] text-2xl">
-              🎡
+            <div className="absolute inset-[30%] grid place-items-center rounded-full bg-[color:var(--panel-solid)] text-fuchsia-200 shadow-inner">
+              <Wand2 className="h-7 w-7" />
             </div>
           </div>
           <div className="mt-5 min-h-16">
@@ -331,7 +336,12 @@ export function RoomLobby() {
               {wheelResult ? (
                 <motion.div key={wheelResult.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                   <p className="text-sm text-muted">Tonight's game is</p>
-                  <p className="font-display text-xl font-bold">{wheelResult.emoji} {wheelResult.name}</p>
+                  <div className="mx-auto mt-2 flex items-center justify-center gap-2">
+                    <span className="art-frame h-10 w-10 rounded-lg border border-[color:var(--border)]">
+                      <img src={wheelResult.art} alt="" />
+                    </span>
+                    <p className="font-display text-xl font-bold">{wheelResult.name}</p>
+                  </div>
                   <button
                     className="btn btn-primary mt-3"
                     onClick={() => {

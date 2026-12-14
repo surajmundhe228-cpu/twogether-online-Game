@@ -2,8 +2,8 @@ import { Section } from "../components/SiteLayout";
 
 const SECTIONS = [
   {
-    title: "Using CUBLE GAME",
-    body: "CUBLE GAME is a two-player game room service. You need a nickname, an avatar and a room code. You are responsible for the content you send and for the person you invite. Rooms are private and hold two active players.",
+    title: "Using TWOGETHER",
+    body: "TWOGETHER is a two-player game room service. You need a nickname, an avatar and a room code. You are responsible for the content you send and for the person you invite. Rooms are private and hold two active players.",
   },
   {
     title: "No accounts and no guarantees of recovery",
@@ -31,7 +31,7 @@ const SECTIONS = [
   },
   {
     title: "Contact",
-    body: "Questions about these terms: hello@cublegame.app.",
+    body: "Questions about these terms: @5urajm on Instagram, https://www.instagram.com/5urajm/.",
   },
 ];
 

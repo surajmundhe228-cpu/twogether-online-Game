@@ -28,7 +28,7 @@ function systemMessage(room: Room, text: string) {
   room.chat.push({
     id: randomUUID(),
     slot: "system",
-    nickname: "Cuble",
+    nickname: "Twogether",
     avatar: "crown",
     text,
     at: Date.now(),

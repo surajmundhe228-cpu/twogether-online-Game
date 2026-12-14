@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Heart, Lock, Sparkles, Users } from "lucide-react";
+import { Heart, Instagram, Lock, Sparkles, Users } from "lucide-react";
 import { Section } from "../components/SiteLayout";
 
 export default function About() {
@@ -7,11 +7,11 @@ export default function About() {
     <div>
       <Section className="pt-12">
         <p className="eyebrow">About</p>
-        <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold sm:text-5xl">
+        <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold uppercase sm:text-5xl">
           A small private world, built for two.
         </h1>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-          CUBLE GAME exists because long-distance relationships should not be limited to another video call. We wanted
+          TWOGETHER exists because long-distance relationships should not be limited to another video call. We wanted
           a place where two people can enter a room, pick a game and forget the kilometres for a while. No accounts,
           no public profiles and no noise. Just a code, a partner and something to do together.
         </p>
@@ -60,8 +60,16 @@ export default function About() {
 
       <Section className="pb-12">
         <h2 className="font-display text-xl font-bold">Contact</h2>
-        <p className="mt-2 text-sm text-muted">
-          Questions, bugs or ideas: <a className="text-fuchsia-300 hover:underline" href="mailto:hello@cublegame.app">hello@cublegame.app</a>.
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+          Questions, bugs or ideas:
+          <a
+            className="inline-flex items-center gap-1.5 font-semibold text-fuchsia-300 hover:underline"
+            href="https://www.instagram.com/5urajm/"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <Instagram className="h-4 w-4" /> @5urajm on Instagram
+          </a>
         </p>
       </Section>
     </div>

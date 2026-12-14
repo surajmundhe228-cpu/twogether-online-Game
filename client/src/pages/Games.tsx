@@ -1,19 +1,25 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Lock, Search, Sparkles } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { FolderOpen, Lock, Search, Sparkles } from "lucide-react";
 import { Section } from "../components/SiteLayout";
 import { GameCard } from "../components/GameCard";
 import { AgeGate } from "../components/AgeGate";
 import { useRoom } from "../context/RoomContext";
-import { CATEGORIES, GAMES, gamesByCategory, type CategoryId, type GameMeta } from "../lib/catalog";
+import { CATEGORIES, GAME_MAP, GAMES, gamesByCategory, type CategoryId, type GameMeta } from "../lib/catalog";
 import { adultOk, getCustomCards, setAdultOk } from "../lib/session";
 import { toast } from "../components/Toaster";
 import { playSound } from "../lib/sound";
 
+const STRIP = ["chess", "drawguess", "truth-or-dare"];
+
 export default function Games() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const { room, startGame, setConsent } = useRoom();
-  const [category, setCategory] = useState<CategoryId | "all">("all");
+  const initialCat = params.get("cat");
+  const [category, setCategory] = useState<CategoryId | "all">(
+    CATEGORIES.some((c) => c.id === initialCat) ? (initialCat as CategoryId) : "all",
+  );
   const [unlocked, setUnlocked] = useState(adultOk());
   const [gateOpen, setGateOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -62,20 +68,66 @@ export default function Games() {
     setCategory(id);
   };
 
+  const activeLabel = category === "all" ? "All games" : CATEGORIES.find((c) => c.id === category)?.label;
+
   return (
     <div>
-      <Section className="pt-12">
-        <p className="eyebrow">Games library</p>
-        <h1 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">
-          {GAMES.length} ways to spend the night
-        </h1>
-        <p className="mt-3 max-w-2xl text-muted">
-          Fast classics, deep conversations, silly challenges and an adults-only corner. Every game runs live between
-          two players in the same private room.
-        </p>
+      <Section className="pt-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="eyebrow">The arcade library</p>
+            <h1 className="mt-2 font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl">
+              {GAMES.length} games for <span className="hero-gradient bg-clip-text text-transparent">two</span>
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+              Fast classics, deep conversations, silly challenges and an adults-only corner. Every game runs live
+              between two players in the same private room.
+            </p>
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="relative flex-1 sm:max-w-sm">
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <input
+                  className="field py-2.5 pl-9 text-sm"
+                  placeholder="Search games"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  aria-label="Search games"
+                />
+              </div>
+              {room && (
+                <button className="btn btn-secondary btn-sm w-fit" onClick={() => navigate(`/room/${room.code}`)}>
+                  <FolderOpen className="h-4 w-4" /> Room {room.code}
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            {STRIP.map((id, index) => {
+              const game = GAME_MAP[id];
+              return (
+                <button
+                  key={id}
+                  onClick={() => void play(game)}
+                  className={`art-frame group/art relative overflow-hidden rounded-2xl border border-[color:var(--border)] ${
+                    index === 1 ? "mt-5" : ""
+                  }`}
+                  aria-label={`Play ${game.name}`}
+                >
+                  <img src={game.art} alt="" loading="lazy" decoding="async" className="aspect-[3/4] w-full" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#05060f] via-transparent to-transparent" />
+                  <span className="absolute inset-x-2 bottom-2 text-left text-[10px] font-bold uppercase leading-tight tracking-wider text-white">
+                    {game.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {room && (
-          <div className="card mt-5 flex flex-wrap items-center justify-between gap-3 p-3">
+          <div className="card mt-6 flex flex-wrap items-center justify-between gap-3 p-3">
             <p className="text-sm">
               <span className="text-muted">You are in room</span>{" "}
               <span className="font-mono font-bold tracking-widest">{room.code}</span>
@@ -87,12 +139,12 @@ export default function Games() {
           </div>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
             <button
               onClick={() => selectCategory("all")}
               className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                category === "all" ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white" : "border border-[color:var(--border)] text-muted hover:text-[color:var(--text)]"
+                category === "all" ? "bg-[#b51e35] text-[#fdf1de] ring-1 ring-[#d7a45a]/60 shadow-[0_3px_0_#4b0912]" : "border border-[color:var(--border)] text-muted hover:text-[color:var(--text)]"
               }`}
             >
               All games
@@ -102,7 +154,7 @@ export default function Games() {
                 key={item.id}
                 onClick={() => selectCategory(item.id)}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
-                  category === item.id ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white" : "border border-[color:var(--border)] text-muted hover:text-[color:var(--text)]"
+                  category === item.id ? "bg-[#b51e35] text-[#fdf1de] ring-1 ring-[#d7a45a]/60 shadow-[0_3px_0_#4b0912]" : "border border-[color:var(--border)] text-muted hover:text-[color:var(--text)]"
                 }`}
               >
                 {item.id === "spicy" && <Lock className="mr-1 inline h-3 w-3" />}
@@ -110,16 +162,9 @@ export default function Games() {
               </button>
             ))}
           </div>
-          <div className="relative sm:w-64">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input
-              className="field py-2.5 pl-9 text-sm"
-              placeholder="Search games"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              aria-label="Search games"
-            />
-          </div>
+          <p className="shrink-0 text-xs text-muted">
+            {list.length} game{list.length === 1 ? "" : "s"} · {activeLabel}
+          </p>
         </div>
       </Section>
 
@@ -136,7 +181,7 @@ export default function Games() {
           </div>
         )}
         {query && <p className="mb-4 text-sm text-muted">{list.length} result{list.length === 1 ? "" : "s"} for “{query}”</p>}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((game) => (
             <GameCard key={game.id} game={game} onPlay={play} />
           ))}

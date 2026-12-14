@@ -57,7 +57,7 @@ export function PromptGame({ state }: { state: any }) {
         </div>
       </div>
 
-      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-[color:var(--border)]">
         <div className="h-full rounded-full bg-gradient-to-r from-violet-400 to-pink-400 transition-all" style={{ width: `${progress}%` }} />
       </div>
 

@@ -45,9 +45,9 @@ export default function RoomPage() {
   }, [room, code, navigate]);
 
   useEffect(() => {
-    document.title = room ? `Room ${room.code} · CUBLE GAME` : "CUBLE GAME";
+    document.title = room ? `Room ${room.code} · TWOGETHER` : "TWOGETHER";
     return () => {
-      document.title = "CUBLE GAME · Two hearts. One room. Endless fun.";
+      document.title = "TWOGETHER · Different places. One playground.";
     };
   }, [room]);
 
@@ -57,7 +57,9 @@ export default function RoomPage() {
     return (
       <div className="grid min-h-screen place-items-center px-4">
         <div className="card max-w-md p-7 text-center">
-          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-fuchsia-500/15 text-2xl">🔒</div>
+          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-fuchsia-500/15 text-fuchsia-300">
+            <X className="h-6 w-6" />
+          </div>
           <h1 className="font-display text-2xl font-bold">No room to show</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {loadError || "This room does not exist, is full, or has expired. Ask your partner for a fresh code."}
@@ -105,7 +107,7 @@ export default function RoomPage() {
     <div className="relative min-h-screen">
       <div className={`pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b ${THEME_GLOW[room.theme] ?? THEME_GLOW.midnight} blur-2xl`} />
 
-      <header className="sticky top-0 z-40 border-b border-[color:var(--border)] bg-[color:var(--bg-0)]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[color:var(--border)] bg-[color:var(--bg-0)]/70 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-2 px-3 py-3 sm:px-6">
           <Logo compact />
           <button onClick={copyCode} className="chip !py-1.5 font-mono !text-sm tracking-[0.2em]" title="Copy room code">
@@ -151,7 +153,7 @@ export default function RoomPage() {
 
       <button
         onClick={() => setChatOpen(true)}
-        className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-3 text-sm font-semibold text-white shadow-glow lg:hidden"
+        className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full bg-[#b51e35] px-4 py-3 text-sm font-semibold text-[#fdf1de] ring-1 ring-[#d7a45a]/60 lg:hidden"
       >
         <MessageCircle className="h-4 w-4" /> Chat
         {room.chat.length > 0 && (

@@ -7,6 +7,7 @@ export type Engine =
   | "connect4"
   | "rps"
   | "chess"
+  | "checkers"
   | "battleship"
   | "memory"
   | "drawguess"
@@ -22,6 +23,7 @@ export interface GameMeta {
   minutes: string;
   emoji: string;
   gradient: string;
+  art: string;
   engine: Engine;
   spicy?: boolean;
 }
@@ -30,18 +32,17 @@ export interface CategoryMeta {
   id: CategoryId;
   label: string;
   blurb: string;
-  emoji: string;
 }
 
 export const CATEGORIES: CategoryMeta[] = [
-  { id: "classic", label: "Classic Games", blurb: "Timeless two-player battles.", emoji: "🎯" },
-  { id: "couple", label: "Couple Games", blurb: "Find out how well you know each other.", emoji: "💞" },
-  { id: "challenges", label: "Fun Challenges", blurb: "Laugh, dare and create together.", emoji: "🎲" },
-  { id: "romantic", label: "Romantic Games", blurb: "Slow down and feel close.", emoji: "🌹" },
-  { id: "spicy", label: "Spicy 18+", blurb: "Flirty games for consenting adults.", emoji: "🔥" },
+  { id: "classic", label: "Classic Arcade", blurb: "Timeless two-player battles." },
+  { id: "couple", label: "Couple Games", blurb: "Find out how well you know each other." },
+  { id: "challenges", label: "Fun Challenges", blurb: "Laugh, dare and create together." },
+  { id: "romantic", label: "Romantic Games", blurb: "Slow down and feel close." },
+  { id: "spicy", label: "18+ Spicy Room", blurb: "Flirty games for consenting adults." },
 ];
 
-export const GAMES: GameMeta[] = [
+const RAW_GAMES: Omit<GameMeta, "art">[] = [
   {
     id: "tictactoe", name: "Tic-Tac-Toe", tagline: "Three in a row",
     description: "Classic X and O. Fast rounds, live moves and a score that follows you.",
@@ -61,6 +62,11 @@ export const GAMES: GameMeta[] = [
     id: "chess", name: "Chess", tagline: "The quiet duel",
     description: "Full legal-move validation, checks, checkmate and draw detection.",
     category: "classic", minutes: "10–30 min", emoji: "♟️", gradient: "from-slate-400/25 via-violet-500/20 to-rose-500/20", engine: "chess",
+  },
+  {
+    id: "checkers", name: "Checkers", tagline: "Jump and crown",
+    description: "Classic draughts. Jumps are required, kings rule the board and the last piece wins.",
+    category: "classic", minutes: "5–15 min", emoji: "⚪", gradient: "from-red-500/30 via-rose-500/20 to-amber-500/25", engine: "checkers",
   },
   {
     id: "battleship", name: "Battleship", tagline: "Hunt the hidden fleet",
@@ -182,6 +188,13 @@ export const GAMES: GameMeta[] = [
     category: "spicy", minutes: "8 min", emoji: "🎡", gradient: "from-red-600/35 via-rose-500/25 to-orange-500/25", engine: "prompts", spicy: true,
   },
 ];
+
+export const GAMES: GameMeta[] = RAW_GAMES.map((game) => ({
+  ...game,
+  art: `/art/${game.id}.webp`,
+}));
+
+export const HERO_ART = "/hero.webp";
 
 export const GAME_MAP: Record<string, GameMeta> = Object.fromEntries(GAMES.map((g) => [g.id, g]));
 

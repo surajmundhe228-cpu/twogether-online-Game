@@ -3,6 +3,7 @@ import { tictactoe } from "./tictactoe";
 import { connect4 } from "./connect4";
 import { rps } from "./rps";
 import { chess } from "./chess";
+import { checkers } from "./checkers";
 import { battleship } from "./battleship";
 import { memory } from "./memory";
 import { drawguess } from "./drawguess";
@@ -17,6 +18,7 @@ export const GAME_LABELS: Record<string, string> = {
   connect4: "Connect Four",
   rps: "Rock Paper Scissors",
   chess: "Chess",
+  checkers: "Checkers",
   battleship: "Battleship",
   memory: "Memory Challenge",
   drawguess: "Draw and Guess",
@@ -32,7 +34,7 @@ export const SPICY_GAME_IDS = new Set(
   Object.values(DECKS).filter((d) => d.spicy).map((d) => d.id),
 );
 
-const direct: GameModule[] = [tictactoe, connect4, rps, chess, battleship, memory, drawguess, twotruths];
+const direct: GameModule[] = [tictactoe, connect4, rps, chess, checkers, battleship, memory, drawguess, twotruths];
 
 export function getGame(id: string): GameModule | null {
   const found = direct.find((g) => g.id === id);

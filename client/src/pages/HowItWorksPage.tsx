@@ -35,11 +35,11 @@ export default function HowItWorksPage() {
     <div>
       <Section className="pt-12">
         <p className="eyebrow">How it works</p>
-        <h1 className="mt-2 max-w-2xl font-display text-4xl font-extrabold sm:text-5xl">
+        <h1 className="mt-2 max-w-2xl font-display text-4xl font-extrabold uppercase sm:text-5xl">
           One code, two people, a whole night together.
         </h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Cuble Game is built for long-distance couples who want to do something together, not just chat about their
+          Twogether is built for long-distance couples who want to do something together, not just chat about their
           day. No app store, no sign-up, no waiting for downloads.
         </p>
       </Section>
